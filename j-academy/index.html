@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J Academy</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="plantilla">
+<div style="min-height:900px;background:#f5f7fb;color:#172033;font-family:system-ui,sans-serif">
+
+<sc-if value="{{ isSplash }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="min-height:900px;background:#1e3a8a;color:#fff;display:flex;flex-direction:column;gap:28px;align-items:center;justify-content:center">
+<div style="font-size:46px;font-weight:800">J Academy</div>
+<div class="spin" aria-hidden="true" style="width:34px;height:34px;border-radius:50%;border:4px solid #3b5bb5;border-top-color:#fff"></div>
+<span style="font-size:14px">Cargando…</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAuth }}" hint-placeholder-val="{{ true }}">
+<div style="position:relative;min-height:900px;overflow:hidden;background:#ffffff">
+<svg aria-hidden="true" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMax slice" style="position:absolute;inset:0;width:100%;height:100%">
+<path d="M0 730 Q330 650 660 735 T1280 700 L1280 900 L0 900 Z" fill="#dbeafe"></path>
+<circle cx="850" cy="470" r="300" fill="#eff6ff"></circle>
+<path d="M545 380 Q700 345 850 420 Q1000 345 1155 380 L1155 650 Q1000 620 850 690 Q700 620 545 650 Z" fill="#1d4ed8"></path>
+<path d="M570 360 Q720 330 850 410 L850 660 Q720 585 570 615 Z" fill="#ffffff" stroke="#1e3a8a" stroke-width="5"></path>
+<path d="M1130 360 Q980 330 850 410 L850 660 Q980 585 1130 615 Z" fill="#ffffff" stroke="#1e3a8a" stroke-width="5"></path>
+<path d="M610 420 Q720 405 810 455 M610 465 Q720 450 810 500 M610 510 Q720 495 810 545 M610 555 Q700 543 770 570 M890 455 Q980 405 1090 420 M890 500 Q980 450 1090 465 M890 545 Q980 495 1090 510" fill="none" stroke="#93c5fd" stroke-width="9" stroke-linecap="round"></path>
+<g transform="translate(1085 560) rotate(35)"><rect x="-22" y="-210" width="44" height="270" fill="#2563eb"></rect><rect x="-7" y="-210" width="14" height="270" fill="#60a5fa"></rect><rect x="-22" y="-240" width="44" height="30" rx="8" fill="#f9a8d4"></rect><rect x="-22" y="-215" width="44" height="14" fill="#94a3b8"></rect><path d="M-22 60 L22 60 L0 112 Z" fill="#fde3b0"></path><path d="M-8 94 L8 94 L0 112 Z" fill="#172554"></path></g>
+</svg>
+<div style="position:relative;padding:24px 32px;text-align:right;font-size:30px;font-weight:800;color:#172554">J Academy</div>
+<div style="position:relative;max-width:380px;margin:0 0 40px 32px;margin-right:16px;border-radius:24px 4px 24px 4px;overflow:hidden;background:#172554;border:1px solid #cbd5e1;box-shadow:0 12px 32px rgba(23,37,84,0.18)">
+<div style="background:#fff;padding:32px 28px;border-radius:0 0 24px 0;display:flex;flex-direction:column;gap:18px">
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+<h1 style="margin:0;font-size:24px;color:#1e3a8a">Ingresa a tu cuenta</h1>
+<div><label for="u" style="font-size:14px;color:#475569">Usuario</label><input id="u" type="text" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px 4px;border:0;border-bottom:1px solid #64748b;font-size:16px;background:transparent"></div>
+<div><label for="p" style="font-size:14px;color:#475569">Contraseña</label><input id="p" type="password" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px 4px;border:0;border-bottom:1px solid #64748b;font-size:16px;background:transparent"></div>
+<button onClick="{{ asStudent }}" style="min-height:48px;border:0;border-radius:8px;background:#1d4ed8;color:#fff;font-weight:700">Ingresar</button>
+<button onClick="{{ asTeacher }}" style="min-height:44px;border:0;background:transparent;color:#1d4ed8;text-decoration:underline">Entrar como maestro (demo)</button>
+</sc-if>
+<sc-if value="{{ isRegister }}" hint-placeholder-val="{{ false }}">
+<h1 style="margin:0;font-size:24px;color:#1e3a8a">Crea tu cuenta</h1>
+<div><label for="rn" style="font-size:14px;color:#475569">Nombre</label><input id="rn" type="text" autocomplete="off" value="{{ nombre }}" onChange="{{ setNombre }}" style="width:100%;box-sizing:border-box;padding:12px 4px;border:0;border-bottom:1px solid #64748b;font-size:16px;background:transparent"></div>
+<div><label for="ra" style="font-size:14px;color:#475569">Apellido</label><input id="ra" type="text" autocomplete="off" value="{{ apellido }}" onChange="{{ setApellido }}" style="width:100%;box-sizing:border-box;padding:12px 4px;border:0;border-bottom:1px solid #64748b;font-size:16px;background:transparent"></div>
+<div><label for="rm" style="font-size:14px;color:#475569">Correo</label><input id="rm" type="email" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px 4px;border:0;border-bottom:1px solid #64748b;font-size:16px;background:transparent"></div>
+<div><label for="ru" style="font-size:14px;color:#475569">Usuario</label><input id="ru" type="text" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px 4px;border:0;border-bottom:1px solid #64748b;font-size:16px;background:transparent"></div>
+<div><label for="rp" style="font-size:14px;color:#475569">Contraseña (mínimo 8 caracteres)</label><input id="rp" type="password" autocomplete="new-password" style="width:100%;box-sizing:border-box;padding:12px 4px;border:0;border-bottom:1px solid #64748b;font-size:16px;background:transparent"></div>
+<button onClick="{{ create }}" style="min-height:48px;border:0;border-radius:8px;background:#1d4ed8;color:#fff;font-weight:700">Crear cuenta</button>
+</sc-if>
+<p aria-live="polite" style="margin:0;font-size:14px;color:#166534">{{ notice }}</p>
+<p style="margin:0;font-size:13px;color:#475569">Maqueta: no escribas datos reales.</p>
+</div>
+<div style="padding:8px 16px;text-align:center">
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}"><button onClick="{{ goRegister }}" style="min-height:44px;border:0;background:transparent;color:#fff;text-decoration:underline">¿No tienes cuenta? Regístrate</button></sc-if>
+<sc-if value="{{ isRegister }}" hint-placeholder-val="{{ false }}"><button onClick="{{ goLogin }}" style="min-height:44px;border:0;background:transparent;color:#fff;text-decoration:underline">Ya tengo cuenta</button></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ inside }}" hint-placeholder-val="{{ false }}">
+<div style="background:#1e3a8a;color:#fff;padding:16px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+<strong style="font-size:20px">J Academy</strong>
+<div style="display:flex;gap:12px;align-items:center"><sc-if value="{{ isStudent }}" hint-placeholder-val="{{ true }}"><button onClick="{{ openPanel }}" style="min-height:48px;display:flex;align-items:center;gap:8px;padding:2px 12px;border:1px solid #fff;border-radius:24px;background:transparent;color:#fff"><svg width="36" height="36" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="{{ avBg }}"></circle><circle cx="40" cy="44" r="22" fill="#f1c9a5"></circle><path d="{{ avHair }}" fill="{{ avTone }}"></path><circle cx="32" cy="44" r="3" fill="#172033"></circle><circle cx="48" cy="44" r="3" fill="#172033"></circle><path d="M32 54 Q40 61 48 54" fill="none" stroke="#172033" stroke-width="3" stroke-linecap="round"></path></svg><span>{{ fullName }} · ★ {{ stars }}</span></button></sc-if><sc-if value="{{ isTeacher }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openPanel }}" style="min-height:48px;display:flex;align-items:center;gap:8px;padding:2px 12px;border:1px solid #fff;border-radius:24px;background:transparent;color:#fff"><svg width="36" height="36" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="{{ tvBg }}"></circle><circle cx="40" cy="44" r="22" fill="#f1c9a5"></circle><path d="{{ tvHair }}" fill="{{ tvTone }}"></path><circle cx="32" cy="44" r="3" fill="#172033"></circle><circle cx="48" cy="44" r="3" fill="#172033"></circle><path d="M32 54 Q40 61 48 54" fill="none" stroke="#172033" stroke-width="3" stroke-linecap="round"></path></svg><span>{{ teacherName }} · Maestro</span></button></sc-if><button onClick="{{ logout }}" style="min-height:44px;padding:0 16px;border:1px solid #fff;border-radius:8px;background:transparent;color:#fff">Salir</button></div>
+</div>
+<div style="max-width:1100px;margin:0 auto;padding:24px 20px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<nav aria-label="Grados" style="flex:1 1 180px;display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="6">
+<button onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" style="flex:1 1 140px;min-height:48px;text-align:left;padding:8px 14px;border-radius:8px;border:1px solid #cbd5e1;background:{{ g.bg }};color:{{ g.fg }};font-weight:600">{{ g.label }}</button>
+</sc-for>
+</nav>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<sc-if value="{{ studentPanel }}" hint-placeholder-val="{{ false }}">
+<section aria-label="Perfil del alumno" style="background:#fff;border:1px solid #dbe2ee;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><svg width="96" height="96" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="{{ avBg }}"></circle><circle cx="40" cy="44" r="22" fill="#f1c9a5"></circle><path d="{{ avHair }}" fill="{{ avTone }}"></path><circle cx="32" cy="44" r="3" fill="#172033"></circle><circle cx="48" cy="44" r="3" fill="#172033"></circle><path d="M32 54 Q40 61 48 54" fill="none" stroke="#172033" stroke-width="3" stroke-linecap="round"></path></svg><div><div style="font-size:13px;font-weight:700;color:#1d4ed8">Perfil de alumno</div><h2 style="margin:0;font-size:24px">{{ fullName }}</h2><div style="font-size:28px;color:#b45309;font-weight:700">★ {{ stars }}</div><div style="color:#475569">{{ starsText }}</div></div></div>
+<h3 style="margin:0;font-size:16px">Elige tu avatar</h3>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{ avatars }}" as="v" hint-placeholder-count="6">
+<button onClick="{{ v.pick }}" aria-label="{{ v.label }}" aria-pressed="{{ v.on }}" style="padding:4px;border-radius:50%;background:#fff;border:3px solid {{ v.ring }};line-height:0"><svg width="64" height="64" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="{{ v.bg }}"></circle><circle cx="40" cy="44" r="22" fill="#f1c9a5"></circle><path d="{{ v.hair }}" fill="{{ v.tone }}"></path><circle cx="32" cy="44" r="3" fill="#172033"></circle><circle cx="48" cy="44" r="3" fill="#172033"></circle><path d="M32 54 Q40 61 48 54" fill="none" stroke="#172033" stroke-width="3" stroke-linecap="round"></path></svg></button>
+</sc-for>
+</div>
+<div><button onClick="{{ closePanel }}" style="min-height:44px;padding:0 20px;border:0;border-radius:8px;background:#1d4ed8;color:#fff">Volver a mis clases</button></div>
+</section>
+</sc-if>
+<sc-if value="{{ teacherPanel }}" hint-placeholder-val="{{ false }}">
+<section aria-label="Perfil del maestro" style="background:#fff;border:1px solid #dbe2ee;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><svg width="96" height="96" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="{{ tvBg }}"></circle><circle cx="40" cy="44" r="22" fill="#f1c9a5"></circle><path d="{{ tvHair }}" fill="{{ tvTone }}"></path><circle cx="32" cy="44" r="3" fill="#172033"></circle><circle cx="48" cy="44" r="3" fill="#172033"></circle><path d="M32 54 Q40 61 48 54" fill="none" stroke="#172033" stroke-width="3" stroke-linecap="round"></path></svg><div><div style="font-size:13px;font-weight:700;color:#1d4ed8">Perfil de maestro</div><h2 style="margin:0;font-size:24px">{{ teacherName }}</h2></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><label for="tn">Nombre y apellido</label><input id="tn" type="text" value="{{ teacherInput }}" onChange="{{ setTeacher }}" style="padding:10px;border:1px solid #94a3b8;border-radius:8px;font-size:16px"></div>
+<h3 style="margin:0;font-size:16px">Elige tu avatar</h3>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{ teacherAvatars }}" as="v" hint-placeholder-count="6">
+<button onClick="{{ v.pick }}" aria-label="{{ v.label }}" aria-pressed="{{ v.on }}" style="padding:4px;border-radius:50%;background:#fff;border:3px solid {{ v.ring }};line-height:0"><svg width="56" height="56" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="{{ v.bg }}"></circle><circle cx="40" cy="44" r="22" fill="#f1c9a5"></circle><path d="{{ v.hair }}" fill="{{ v.tone }}"></path><circle cx="32" cy="44" r="3" fill="#172033"></circle><circle cx="48" cy="44" r="3" fill="#172033"></circle><path d="M32 54 Q40 61 48 54" fill="none" stroke="#172033" stroke-width="3" stroke-linecap="round"></path></svg></button>
+</sc-for>
+</div>
+<h3 style="margin:0;font-size:16px">Cursos a mi cargo</h3>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ teaching }}" as="m" hint-placeholder-count="5">
+<button onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #1d4ed8;background:{{ m.bg }};color:{{ m.fg }}">{{ m.name }}</button>
+</sc-for>
+</div>
+<h3 style="margin:0;font-size:16px">Carga de materiales y videos</h3>
+<p style="margin:0;color:#475569">Elige grado, curso y tema; dentro usa las pestañas Video y PDF. Cargados: {{ summary }}.</p>
+<h3 style="margin:0;font-size:16px">Avance de alumnos</h3>
+<div style="display:flex;justify-content:space-between;gap:12px;border:1px solid #dbe2ee;border-radius:8px;padding:14px"><span>{{ fullName }}</span><span style="color:#b45309;font-weight:700">★ {{ stars }}</span></div>
+<div><button onClick="{{ closePanel }}" style="min-height:44px;padding:0 20px;border:0;border-radius:8px;background:#1d4ed8;color:#fff">Volver a los cursos</button></div>
+</section>
+</sc-if>
+<sc-if value="{{ showStudy }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:18px">
+<h1 style="margin:0;font-size:30px;color:#1e3a8a">{{ course }}</h1>
+<div style="display:flex;align-items:center;gap:12px"><div style="flex-grow:1;height:10px;border-radius:5px;background:#dbe2ee;overflow:hidden"><div style="height:10px;width:{{ total }};background:#1d4ed8"></div></div><span>{{ totalText }}</span></div>
+<div style="background:#fff;border:1px solid #dbe2ee;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px">
+
+<sc-if value="{{ isCourse }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ isPre }}" hint-placeholder-val="{{ false }}">
+<h3 style="margin:0;font-size:16px">1. Universidad</h3>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ bims }}" as="b" hint-placeholder-count="4">
+<button onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="flex:1 1 110px;min-height:44px;border-radius:8px;border:1px solid #64748b;background:{{ b.bg }};color:{{ b.fg }}">{{ b.name }}</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ showCourses }}" hint-placeholder-val="{{ true }}">
+<h3 style="margin:0;font-size:16px">{{ courseStep }}</h3>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ courses }}" as="c" hint-placeholder-count="5">
+<button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="flex:1 1 150px;min-height:56px;border-radius:10px;border:2px solid #1d4ed8;background:{{ c.bg }};color:{{ c.fg }};font-weight:700">{{ c.name }}</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ hasCourse }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ notPre }}" hint-placeholder-val="{{ true }}">
+<h3 style="margin:0;font-size:16px">2. Bimestre</h3>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ bims }}" as="b" hint-placeholder-count="4">
+<button onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="flex:1 1 110px;min-height:44px;border-radius:8px;border:1px solid #64748b;background:{{ b.bg }};color:{{ b.fg }}">{{ b.name }}</button>
+</sc-for>
+</div>
+</sc-if>
+<h3 style="margin:0;font-size:16px">3. Temas</h3>
+<sc-for list="{{ topics }}" as="un" hint-placeholder-count="3">
+<div style="border:1px solid #dbe2ee;border-radius:10px;padding:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+<div><div style="font-size:17px;font-weight:700">{{ un.name }}</div><div style="font-size:14px;color:#475569">{{ un.state }}</div></div>
+<button onClick="{{ un.open }}" style="min-height:44px;padding:0 20px;border-radius:8px;border:0;background:#1d4ed8;color:#fff">Abrir tema</button>
+</div>
+</sc-for>
+<sc-if value="{{ isTeacher }}" hint-placeholder-val="{{ false }}">
+<div style="border:2px dashed #1d4ed8;border-radius:8px;padding:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><label for="nt">Nuevo tema</label><input id="nt" type="text" value="{{ newTopic }}" onChange="{{ setNewTopic }}" placeholder="Nombre del tema" style="flex:1 1 220px;padding:10px;border:1px solid #94a3b8;border-radius:8px;font-size:16px"><button onClick="{{ addTopic }}" style="min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#1d4ed8;color:#fff">Añadir tema</button></div>
+</sc-if>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ inTopic }}" hint-placeholder-val="{{ false }}">
+<div><button onClick="{{ back }}" style="min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #64748b;background:#fff;color:#172033">Volver a los temas</button></div>
+<h2 style="margin:0;font-size:22px">{{ topicName }}</h2>
+<sc-if value="{{ isTeacher }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><label for="rt">Nombre del tema</label><input id="rt" type="text" value="{{ topicInput }}" onChange="{{ renameTopic }}" style="flex:1 1 220px;padding:10px;border:1px solid #94a3b8;border-radius:8px;font-size:16px"></div>
+</sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+<button onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #64748b;background:{{ t.bg }};color:{{ t.fg }}">{{ t.name }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ isVideo }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ hasLink }}" hint-placeholder-val="{{ false }}">
+<div style="max-width:520px;border-radius:10px;background:#172033;color:#fff;padding:32px 16px;text-align:center;display:flex;flex-direction:column;gap:12px"><span>Video de {{ topicName }}</span><a href="{{ videoUrl }}" target="_blank" rel="noopener noreferrer" style="color:#fff;font-weight:700;padding:10px">Ver en YouTube</a></div>
+</sc-if>
+<sc-if value="{{ noLink }}" hint-placeholder-val="{{ true }}">
+<p style="margin:0;color:#475569">Todavía no hay video en este tema.</p>
+</sc-if>
+<sc-if value="{{ isTeacher }}" hint-placeholder-val="{{ false }}">
+<div style="border:2px dashed #1d4ed8;border-radius:8px;padding:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><label for="yt">Enlace de YouTube</label><input id="yt" type="url" value="{{ linkInput }}" onChange="{{ setLink }}" placeholder="https://www.youtube.com/watch?v=..." style="flex:1 1 220px;padding:10px;border:1px solid #94a3b8;border-radius:8px;font-size:16px"><button onClick="{{ saveLink }}" style="min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#1d4ed8;color:#fff">Guardar video</button><span aria-live="polite" style="flex-basis:100%">{{ linkMessage }}</span></div>
+</sc-if>
+</sc-if>
+<sc-if value="{{ noExercise }}" hint-placeholder-val="{{ false }}">
+<p style="margin:0;color:#475569">Todavía no hay ejercicios en este tema.</p>
+</sc-if>
+<sc-if value="{{ isTasks }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ tasks }}" as="k" hint-placeholder-count="2">
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1px solid #dbe2ee;border-radius:8px;padding:14px"><span style="font-weight:600">{{ k.title }}</span><sc-if value="{{ isStudent }}" hint-placeholder-val="{{ true }}"><button onClick="{{ k.complete }}" style="min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #1d4ed8;background:{{ k.bg }};color:{{ k.fg }}">{{ k.label }}</button></sc-if></div>
+</sc-for>
+
+</sc-if>
+
+<sc-if value="{{ isPdf }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ pdfs }}" as="f" hint-placeholder-count="2">
+<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;border:1px solid #dbe2ee;border-radius:8px;padding:14px"><span style="font-weight:600">{{ f.name }}</span><button onClick="{{ f.download }}" style="min-height:44px;padding:0 16px;border:1px solid #1d4ed8;border-radius:8px;background:#fff;color:#1d4ed8">Descargar</button></div>
+</sc-for>
+<sc-if value="{{ noPdfs }}" hint-placeholder-val="{{ true }}">
+<p style="margin:0;color:#475569">Todavía no hay materiales en este tema.</p>
+</sc-if>
+<sc-if value="{{ isTeacher }}" hint-placeholder-val="{{ false }}">
+<div style="border:2px dashed #1d4ed8;border-radius:8px;padding:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><label for="pf">Cargar material en PDF</label><input id="pf" type="file" accept="application/pdf,.pdf" onChange="{{ addPdf }}"><span aria-live="polite" style="flex-basis:100%">{{ pdfMessage }}</span></div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isTasks }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ taskPdfs }}" as="f" hint-placeholder-count="1">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid #dbe2ee;border-radius:8px;padding:14px"><span style="font-weight:600;overflow-wrap:anywhere">{{ f.name }}</span><div style="display:flex;flex-wrap:wrap;gap:8px"><button onClick="{{ f.download }}" style="min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #1d4ed8;background:#fff;color:#1d4ed8">Descargar PDF</button><sc-if value="{{ isStudent }}" hint-placeholder-val="{{ true }}"><button onClick="{{ f.complete }}" style="min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #1d4ed8;background:{{ f.bg }};color:{{ f.fg }}">{{ f.label }}</button></sc-if></div></div>
+</sc-for>
+<sc-if value="{{ isTeacher }}" hint-placeholder-val="{{ false }}">
+<div style="border:2px dashed #1d4ed8;border-radius:8px;padding:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><label for="tp">Cargar mini tarea en PDF</label><input id="tp" type="file" accept="application/pdf,.pdf" onChange="{{ addTaskPdf }}"><span aria-live="polite" style="flex-basis:100%">{{ pdfMessage }}</span></div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isLatex }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ entries }}" as="e" hint-placeholder-count="1">
+<div style="border:1px solid #dbe2ee;border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<strong>{{ e.title }}</strong>
+<sc-for list="{{ e.lines }}" as="ln" hint-placeholder-count="1">
+<div style="font-size:18px;line-height:2.2;overflow-wrap:anywhere"><sc-for list="{{ ln.parts }}" as="q" hint-placeholder-count="1"><sc-if value="{{ q.isText }}" hint-placeholder-val="{{ true }}"><span style="white-space:pre-wrap">{{ q.text }}</span></sc-if><sc-if value="{{ q.isSup }}" hint-placeholder-val="{{ false }}"><sup>{{ q.text }}</sup></sc-if><sc-if value="{{ q.isSub }}" hint-placeholder-val="{{ false }}"><sub>{{ q.text }}</sub></sc-if><sc-if value="{{ q.isFrac }}" hint-placeholder-val="{{ false }}"><span style="display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px"><span style="display:block;border-bottom:1.5px solid #172033;padding:0 4px">{{ q.num }}</span><span style="display:block;padding:0 4px">{{ q.den }}</span></span></sc-if></sc-for></div>
+</sc-for>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button onClick="{{ e.download }}" style="min-height:44px;padding:0 16px;border:1px solid #1d4ed8;border-radius:8px;background:#fff;color:#1d4ed8">Descargar (.tex)</button><sc-if value="{{ e.canComplete }}" hint-placeholder-val="{{ false }}"><button onClick="{{ e.complete }}" style="min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#1d4ed8;color:#fff">{{ e.label }}</button></sc-if></div>
+</div>
+</sc-for>
+<sc-if value="{{ isTeacher }}" hint-placeholder-val="{{ false }}">
+<div style="border:2px dashed #1d4ed8;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<label for="tx" style="font-weight:600">Pega aquí tu LaTeX</label>
+<textarea id="tx" rows="5" value="{{ draft }}" onChange="{{ setDraft }}" placeholder="Resuelve: $x^2 - 5x + 6 = 0$" style="font-family:monospace;font-size:15px;padding:10px;border:1px solid #94a3b8;border-radius:8px"></textarea>
+<div style="font-size:14px;color:#475569">Vista previa</div>
+<sc-for list="{{ preview }}" as="ln" hint-placeholder-count="1">
+<div style="font-size:18px;line-height:2.2;overflow-wrap:anywhere"><sc-for list="{{ ln.parts }}" as="q" hint-placeholder-count="1"><sc-if value="{{ q.isText }}" hint-placeholder-val="{{ true }}"><span style="white-space:pre-wrap">{{ q.text }}</span></sc-if><sc-if value="{{ q.isSup }}" hint-placeholder-val="{{ false }}"><sup>{{ q.text }}</sup></sc-if><sc-if value="{{ q.isSub }}" hint-placeholder-val="{{ false }}"><sub>{{ q.text }}</sub></sc-if><sc-if value="{{ q.isFrac }}" hint-placeholder-val="{{ false }}"><span style="display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px"><span style="display:block;border-bottom:1.5px solid #172033;padding:0 4px">{{ q.num }}</span><span style="display:block;padding:0 4px">{{ q.den }}</span></span></sc-if></sc-for></div>
+</sc-for>
+<div><button onClick="{{ publish }}" style="min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#1d4ed8;color:#fff">Publicar</button></div>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isExercise }}" hint-placeholder-val="{{ false }}">
+<p style="margin:0;font-size:18px">{{ question }}</p>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #64748b;border-left:1px solid #64748b">
+<sc-for list="{{ options }}" as="o" hint-placeholder-count="6">
+<div style="border-right:1px solid #64748b;border-bottom:1px solid #64748b;min-height:52px;display:flex">
+<sc-if value="{{ o.show }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ o.pick }}" style="flex-grow:1;border:0;background:{{ o.bg }};color:#172033;font-size:17px">{{ o.label }}</button>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<p aria-live="polite" style="margin:0;font-weight:600">{{ feedback }}</p>
+</sc-if>
+
+<sc-if value="{{ isGames }}" hint-placeholder-val="{{ false }}">
+<p style="margin:0;color:#475569">Aquí van los juegos y actividades complementarias.</p>
+</sc-if>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</main>
+</div>
+</sc-if>
+</div>
+</template>
+<script src="runtime.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
